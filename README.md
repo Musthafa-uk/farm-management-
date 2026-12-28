@@ -25,8 +25,8 @@ Plant, medicine, fertilizer, disease and pest management website. All data auto-
 2. Create a `.env` file in the project root:
 
 ```env
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_anon_public_key
+VITE_SUPABASE_URL=https://dhiioodaxescbohmtqap.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRoaWlvb2RheGVzY2JvaG10cWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMjc3NzgsImV4cCI6MjExMzkwMzc3OH0.641KTwgCWfCd3onQdz3uAEZn4FHo5VDGe3_tYKcFeOk
 ```
 
 3. Install and run:
