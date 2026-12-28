@@ -24,3 +24,10 @@ table{width:100%;background:#fff;border-radius:16px;overflow:hidden}
 th,td{padding:12px;text-align:left;border-bottom:1px solid #input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
 .card button{margin-right:8px}
 .card button:last-child{background:#c62828}
+.grid, .stats, .dashboard {
+  align-items: start !important;
+}
+.card {
+  height: auto !important;
+  min-height: 0 !important;
+}
