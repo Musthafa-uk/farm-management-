@@ -15,13 +15,26 @@ export default function Crud({ title, table, fields, filterField, filterOptions 
   }
   useEffect(() => { load() }, [table])
 
+  const handlePhoto = (e, name) => {
+    const file = e.target.files[0]
+    if (!file) return
+    const img = new Image()
+    img.onload = () => {
+      const scale = Math.min(1, 800 / img.width)
+      const canvas = document.createElement('canvas')
+      canvas.width = img.width * scale
+      canvas.height = img.height * scale
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+      setForm(f => ({ ...f, [name]: canvas.toDataURL('image/jpeg', 0.7) }))
+    }
+    img.src = URL.createObjectURL(file)
+  }
+
   const save = async (e) => {
     e.preventDefault()
     setMsg('Saving...')
-    const payload = { ...form }
-    delete payload.id
-    delete payload.created_at
-    fields.forEach(f => { if (payload[f.name] === '') payload[f.name] = null })
+    const payload = {}
+    fields.forEach(f => payload[f.name] = form[f.name] || null)
     const q = editId
       ? supabase.from(table).update(payload).eq('id', editId)
       : supabase.from(table).insert(payload)
@@ -37,14 +50,20 @@ export default function Crud({ title, table, fields, filterField, filterOptions 
 
   const shown = rows.filter(r =>
     (filter === 'All' || r[filterField] === filter) &&
-    JSON.stringify(r).toLowerCase().includes(search.toLowerCase())
+    JSON.stringify({ ...r, photo: '' }).toLowerCase().includes(search.toLowerCase())
   )
 
   return (
     <div>
       <h2>{title}</h2>
       <form onSubmit={save} className="card">
-        {fields.map(f => f.options ? (
+        {fields.map(f => f.type === 'photo' ? (
+          <div key={f.name}>
+            <label>📸 {f.label}</label>
+            <input type="file" accept="image/*" onChange={e => handlePhoto(e, f.name)} />
+            {form[f.name] && <img src={form[f.name]} style={{width:'100%',borderRadius:16,marginBottom:14}} />}
+          </div>
+        ) : f.options ? (
           <select key={f.name} required={f.required} value={form[f.name] || ''}
             onChange={e => setForm({ ...form, [f.name]: e.target.value })}>
             <option value="">{f.label}</option>
@@ -69,8 +88,12 @@ export default function Crud({ title, table, fields, filterField, filterOptions 
       </div>
 
       {shown.map(r => (
-        <div key={r.id} className="card">
-          {fields.map(f => r[f.name] && <p key={f.name}><b>{f.label}:</b> {r[f.name]}</p>)}
+        <div key={r.id} className="card" style={{marginBottom:14}}>
+          {fields.map(f => !r[f.name] ? null : f.type === 'photo' ? (
+            <img key={f.name} src={r[f.name]} style={{width:'100%',borderRadius:16}} />
+          ) : (
+            <p key={f.name}><b>{f.label}:</b> {r[f.name]}</p>
+          ))}
           <button style={{marginRight:8}} onClick={() => { setForm(r); setEditId(r.id); window.scrollTo(0,0) }}>Edit</button>
           <button style={{background:'#c62828'}} onClick={() => remove(r.id)}>Delete</button>
         </div>
