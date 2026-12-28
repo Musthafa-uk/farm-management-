@@ -78,7 +78,8 @@ export default function App() {
           { name:'planting_date', label:'Planting Date', type:'date' },
           { name:'quantity', label:'Quantity', type:'number' },
           { name:'location', label:'Location' },
-          { name:'note', label:'Note' }]} />}
+          { name:'note', label:'Note' },
+          { name:'photo', label:'Photo', type:'photo' }]} />}
 
       {tab === 'Medicines' && <Crud title="Plant Medicine Inventory" table="medicines" filterField="type"
         filterOptions={['Fungicide','Pesticide','Nematicide','Other']} fields={[
