@@ -19,6 +19,8 @@ export default function Crud({ title, table, fields, filterField, filterOptions 
     e.preventDefault()
     setMsg('Saving...')
     const payload = { ...form }
+    delete payload.id
+    delete payload.created_at
     fields.forEach(f => { if (payload[f.name] === '') payload[f.name] = null })
     const q = editId
       ? supabase.from(table).update(payload).eq('id', editId)
@@ -53,6 +55,7 @@ export default function Crud({ title, table, fields, filterField, filterOptions 
             value={form[f.name] || ''} onChange={e => setForm({ ...form, [f.name]: e.target.value })} />
         ))}
         <button>{editId ? 'Update' : 'Add New'}</button>
+        {editId && <button type="button" style={{background:'#777', marginLeft:8}} onClick={() => {setForm({}); setEditId(null)}}>Cancel</button>}
         {msg && <p>{msg}</p>}
       </form>
 
@@ -68,8 +71,8 @@ export default function Crud({ title, table, fields, filterField, filterOptions 
       {shown.map(r => (
         <div key={r.id} className="card">
           {fields.map(f => r[f.name] && <p key={f.name}><b>{f.label}:</b> {r[f.name]}</p>)}
-          <button onClick={() => { setForm(r); setEditId(r.id); window.scrollTo(0,0) }}>Edit</button>
-          <button onClick={() => remove(r.id)}>Delete</button>
+          <button style={{marginRight:8}} onClick={() => { setForm(r); setEditId(r.id); window.scrollTo(0,0) }}>Edit</button>
+          <button style={{background:'#c62828'}} onClick={() => remove(r.id)}>Delete</button>
         </div>
       ))}
     </div>
