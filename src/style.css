@@ -21,4 +21,6 @@ nav button.active{background:#1b7a2e;color:#fff}
 h2{color:#145c22}
 form,.form{background:#fff;padding:20px;border-radius:20px;box-shadow:0 5px 18px #0001;margin-bottom:18px}
 table{width:100%;background:#fff;border-radius:16px;overflow:hidden}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #e0eee0}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #input[type=date]{-webkit-appearance:none;appearance:none;min-width:0}
+.card button{margin-right:8px}
+.card button:last-child{background:#c62828}
