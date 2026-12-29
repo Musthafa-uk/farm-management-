@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabaseClient'
 import Crud from './components/Crud'
 import Treatment from './components/Treatment'
+import PlantLog from './components/PlantLog'
 import { defaultDiseases, defaultPests } from './defaultData'
 
 export default function App() {
@@ -46,7 +47,7 @@ export default function App() {
     </div>
   )
 
-  const tabs = ['Dashboard','Plants','Medicines','Fertilizers','Diseases','Pests','Fertilizer Use']
+  const tabs = ['Dashboard','Plants','Plant Log','Medicines','Fertilizers','Diseases','Pests','Fertilizer Use']
 
   return (
     <div className="app">
@@ -80,6 +81,8 @@ export default function App() {
           { name:'location', label:'Location' },
           { name:'note', label:'Note' },
           { name:'photo', label:'Photo', type:'photo' }]} />}
+
+      {tab === 'Plant Log' && <PlantLog />}
 
       {tab === 'Medicines' && <Crud title="Plant Medicine Inventory" table="medicines" filterField="type"
         filterOptions={['Fungicide','Pesticide','Nematicide','Other']} fields={[
